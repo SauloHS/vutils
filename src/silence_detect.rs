@@ -76,7 +76,7 @@ pub async fn analyze(
     total_duration: f64,
 ) -> Result<BackendResponse, Box<dyn std::error::Error>> {
     let mut child = Command::new("ffmpeg")
-        .args(&[
+        .args([
             "-loglevel",
             "info",
             "-i",
@@ -108,16 +108,14 @@ pub async fn analyze(
             if let Ok(start_val) = captures[1].parse::<f64>() {
                 current_start = Some(start_val);
             }
-        } else if let Some(captures) = re_end.captures(&line) {
-            if let Ok(end_val) = captures[1].parse::<f64>() {
-                if let Some(start_val) = current_start {
-                    silences.push(Interval {
-                        start: start_val,
-                        end: end_val,
-                    });
-                    current_start = None;
-                }
-            }
+        } else if let Some(captures) = re_end.captures(&line)
+            && let (Ok(end_val), Some(start_val)) = (captures[1].parse::<f64>(), current_start)
+        {
+            silences.push(Interval {
+                start: start_val,
+                end: end_val,
+            });
+            current_start = None;
         }
     }
     child.wait().await?;

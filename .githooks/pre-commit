@@ -1,4 +1,9 @@
 #!/bin/sh
 echo "--- Running automated cargo fmt ---"
 cargo fmt --all
+echo "--- Checking code ---"
+cargo check
+echo "--- Running Linter ---"
+cargo clippy -- -D warnings
+echo "All good"
 git add .

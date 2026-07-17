@@ -21,7 +21,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("--- Testing 'edit' Library Module ---");
 
     // Execute the analysis on the test file
-    let response = analyze("audio_teste.wav", -30, 0.5, 9.98).await?;
+    let response = analyze("tests/pt_br/test_audio_01.wav", -30, 0.5, 9.98).await?;
 
     // Serialize the structured response into an elegant JSON string
     let json_output = serde_json::to_string_pretty(&response)?;
