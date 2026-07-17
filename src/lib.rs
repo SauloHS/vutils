@@ -8,16 +8,17 @@
  * PARTICULAR PURPOSE.
  *
  * Purpose:
- * Root module of the `edit` crate. Exposes high-performance video and audio
+ * Root module of the `vutils` crate. Exposes high-performance video and audio
  * automation utilities such as silence detection.
  */
 
-//! # Edit Crate
+//! # Vutils Crate
 //!
-//! `edit` is a high-performance, open-source backend library designed for
+//! `vutils` is a high-performance, open-source backend library designed for
 //! video and audio editing automation. It leverages FFmpeg under the hood
 //! to perform complex media analysis and returns structured, developer-friendly data structures.
 
 pub mod silence_detect;
-
+pub mod utils;
 pub use silence_detect::{BackendResponse, Interval, analyze};
+pub use utils::{average_decibels, file_duration};

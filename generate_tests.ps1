@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Automates test audio asset generation for the 'edit' crate.
+    Automates test audio asset generation for the 'vutils' crate.
 .DESCRIPTION
     Detects system culture/language environments, creates structured folders 
     under tests/, and generates 15 unique WAV audio files for each language.
@@ -15,7 +15,7 @@ $BaseTestDir = Join-Path (Get-Location) "tests"
 $SystemCulture = (Get-UICulture).Name.Replace("-", "_").ToLower()
 $Languages = @($SystemCulture)
 
-Write-Host "--- Starting 'edit' Crate Test Asset Generation ---" -ForegroundColor Cyan
+Write-Host "--- Starting 'vutils' Crate Test Asset Generation ---" -ForegroundColor Cyan
 Write-Host "Detected active language directory: $SystemCulture" -ForegroundColor Yellow
 
 # Helper function to generate a valid raw PCM WAV file using native .NET

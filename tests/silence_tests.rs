@@ -8,13 +8,13 @@
  * PARTICULAR PURPOSE.
  *
  * Purpose:
- * Integration tests for the `edit` crate, validating silence detection
+ * Integration tests for the `vutils` crate, validating silence detection
  * pipelines against dynamically generated WAV assets.
  */
 
-use edit::analyze;
 use std::fs;
 use std::path::PathBuf;
+use vutils::analyze;
 
 /// Helper function to locate the generated language folder inside `tests/`
 fn get_test_assets_dir() -> PathBuf {
@@ -61,9 +61,7 @@ async fn test_analyze_on_generated_assets() {
     for file_path in dir_entries {
         let path_str = file_path.to_str().expect("Valid path string");
 
-        // Execute your library function
-        // Parameters: file, noise_db: -30, min_duration: 0.5, total_duration: 10.0
-        let result = analyze(path_str, -30, 0.5, 10.0).await;
+        let result = analyze(path_str, -30, 0.5, 0.0, 10.0).await;
 
         // Structural Assertions
         assert!(
@@ -90,4 +88,9 @@ async fn test_analyze_on_generated_assets() {
         // Basic boundary verification
         assert_eq!(data.file_duration, 10.0);
     }
+
+    let result = analyze("notafile.mp3", -30, 0.5, 0.0, 10.0).await;
+    assert!(result.is_err());
+    let error_message = result.unwrap_err().to_string();
+    assert!(error_message.contains("Input file does not exist"));
 }
