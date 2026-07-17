@@ -7,7 +7,7 @@
 # PARTICULAR PURPOSE.
 #
 # Purpose:
-# Continuous Integration (CI) workflow for the 'edit' crate. 
+# Continuous Integration (CI) workflow for the 'vutils' crate.
 # Automatically sets up dependencies, generates assets, and runs tests.
 
 name: Continuous Integration
