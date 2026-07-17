@@ -36,11 +36,11 @@ jobs:
     - name: Set up Rust Dependency Caching
       uses: Swatinem/rust-cache@v2
 
-    - name: Install FFmpeg Environment
-      uses: FedericoCarboni/setup-ffmpeg@v3
-      with:
-        # Downloads and updates the shared/executable binary dependencies for the host OS
-        token: ${{ secrets.GITHUB_TOKEN }}
+    - name: Install FFmpeg via Chocolatey
+      run: choco install ffmpeg -y
+
+    - name: Verify FFmpeg Installation
+      run: ffmpeg -version
 
     - name: Verify FFmpeg Installation
       run: ffmpeg -version
