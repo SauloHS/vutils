@@ -103,6 +103,7 @@ For example:
 
 Multiple changes in a single session are grouped under one block. If the file is later modified by a human, the block should be updated or removed to reflect current ownership.
 
+Note: If the file is not a rust file, like a .ps1 or .sh, use the native comment of the language.
 ---
 
 ## 6. Responsibility
