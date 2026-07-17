@@ -95,10 +95,10 @@ pub async fn average_decibels(file_path: &str) -> Result<f64, Box<dyn std::error
     let stderr_str = String::from_utf8_lossy(&output.stderr);
 
     let re_mean = Regex::new(r"mean_volume:\s*([\d\.-]+)")?;
-    if let Some(captures) = re_mean.captures(&stderr_str) {
-        if let Ok(mean_val) = captures[1].parse::<f64>() {
-            return Ok(mean_val);
-        }
+    if let Some(captures) = re_mean.captures(&stderr_str)
+        && let Ok(mean_val) = captures[1].parse::<f64>()
+    {
+        return Ok(mean_val);
     }
 
     Err("Could not find mean_volume. Is the file valid?".into())
