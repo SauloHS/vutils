@@ -1,0 +1,61 @@
+# ci.yml
+#
+# Copyright (c) 2026 Saulo Henrique.
+#
+# This program is free software; see the source code for copying conditions.
+# There is NO WARRANTY; not even for MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.
+#
+# Purpose:
+# Continuous Integration (CI) workflow for the 'edit' crate. 
+# Automatically sets up dependencies, generates assets, and runs tests.
+
+name: Continuous Integration
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test-suite:
+    name: Build and Test Pipeline
+    # Using windows-latest guarantees native PowerShell environment for the asset generator
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Install Rust Toolchain
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        components: clippy, rustfmt
+
+    - name: Set up Rust Dependency Caching
+      uses: Swatinem/rust-cache@v2
+
+    - name: Install FFmpeg Environment
+      uses: FedericoCarboni/setup-ffmpeg@v3
+      with:
+        # Downloads and updates the shared/executable binary dependencies for the host OS
+        token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Verify FFmpeg Installation
+      run: ffmpeg -version
+
+    - name: Run PowerShell Asset Generator
+      shell: powershell
+      run: |
+        Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
+        ./generate_tests.ps1
+
+    - name: Check Code Formatting
+      run: cargo fmt --check
+
+    - name: Run Linter (Clippy)
+      run: cargo clippy -- -D warnings
+
+    - name: Execute Integration Test Suite
+      run: cargo test --verbose
