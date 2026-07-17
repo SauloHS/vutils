@@ -14,10 +14,10 @@
 
 //! # Edit Crate
 //!
-//! `edit` is a high-performance, open-source backend library designed for 
-//! video and audio editing automation. It leverages FFmpeg under the hood 
+//! `edit` is a high-performance, open-source backend library designed for
+//! video and audio editing automation. It leverages FFmpeg under the hood
 //! to perform complex media analysis and returns structured, developer-friendly data structures.
 
 pub mod silence_detect;
 
-pub use silence_detect::{analyze, Interval, BackendResponse};
+pub use silence_detect::{BackendResponse, Interval, analyze};

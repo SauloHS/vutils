@@ -1,4 +1,4 @@
 #!/bin/sh
 echo "--- Running automated cargo fmt ---"
 cargo fmt --all
-git add $(git diff --name-only --cached --diff-filter=d | grep '\.rs$')
+git add .

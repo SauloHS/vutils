@@ -12,15 +12,15 @@
  * pipelines against dynamically generated WAV assets.
  */
 
+use edit::analyze;
 use std::fs;
 use std::path::PathBuf;
-use edit::analyze;
 
 /// Helper function to locate the generated language folder inside `tests/`
 fn get_test_assets_dir() -> PathBuf {
     let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     path.push("tests");
-    
+
     // Read the directories inside tests/ to find our language folder (e.g., pt_br or en_us)
     let entries = fs::read_dir(&path)
         .expect("Failed to read tests directory")
@@ -60,7 +60,7 @@ async fn test_analyze_on_generated_assets() {
     // Iterate and test every single file found
     for file_path in dir_entries {
         let path_str = file_path.to_str().expect("Valid path string");
-        
+
         // Execute your library function
         // Parameters: file, noise_db: -30, min_duration: 0.5, total_duration: 10.0
         let result = analyze(path_str, -30, 0.5, 10.0).await;
@@ -73,8 +73,8 @@ async fn test_analyze_on_generated_assets() {
         );
 
         let data = result.unwrap();
-        
-        // The script generates audio with intermittent silence, 
+
+        // The script generates audio with intermittent silence,
         // so we expect to find segments of both sound and silence!
         assert!(
             !data.sound_segments.is_empty(),
